@@ -1,7 +1,7 @@
 La fenêtre de réglages
 ======================
 
-La fenêtre s'ouvre avec le bouton de la barre d'outils ou par
+La fenêtre s'ouvre avec le bouton de la barre d'outils **Sauvegarde automatique** ou par
 :menuselection:`Extensions --> Sauvegarde automatique`. Elle affiche les réglages
 **du projet en cours** ; :guilabel:`OK` les enregistre et les applique aussitôt,
 :guilabel:`Annuler` ferme la fenêtre sans rien changer.

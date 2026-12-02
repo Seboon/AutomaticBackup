@@ -22,7 +22,8 @@ From a ZIP file
 #. Choose the :guilabel:`Install from ZIP` tab.
 #. Select the plugin ZIP file and click :guilabel:`Install Plugin`.
 
-The |icon| button appears in the Plugins toolbar, and the
+The |icon| button appears in its own **Automatic Backup** toolbar, which you can move or
+hide (:menuselection:`View --> Toolbars`), and the
 :menuselection:`Plugins --> Automatic Backup` entry in the menu.
 
 .. |icon| image:: ../_static/img/plugin_icon.svg

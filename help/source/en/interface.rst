@@ -1,7 +1,7 @@
 The settings dialog
 ===================
 
-The dialog opens with the toolbar button or from
+The dialog opens with the button of the **Automatic Backup** toolbar or from
 :menuselection:`Plugins --> Automatic Backup`. It shows the settings **of the current
 project**; :guilabel:`OK` saves and applies them at once, :guilabel:`Cancel` closes
 the dialog without changing anything.

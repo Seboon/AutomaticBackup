@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ---------------------------------------------------------------------------
 # Automatic Backup - QGIS plugin
-# Plugin entry point: translation, menu, toolbar button.
+# Plugin entry point: translation, menu, own toolbar.
 #
 # Copyright (C) 2019-2026 Sébastien Poudroux / Kheper 3D
 # Contact: sebastien.poudroux@kheper3d.com
@@ -43,6 +43,7 @@ class AutomaticBackup:
                 QCoreApplication.installTranslator(translator)
                 self.translator = translator
         self.action = None
+        self.toolbar = None
         self.manager = None
         self.dialog = None
 
@@ -57,7 +58,10 @@ class AutomaticBackup:
         self.action = QAction(self.icons[True], tr('Automatic Backup'), self.iface.mainWindow())
         self.action.setObjectName('AutomaticBackupAction')
         self.action.triggered.connect(self.run)
-        self.iface.addToolBarIcon(self.action)
+        # own toolbar, which the user can move or hide (View > Toolbars)
+        self.toolbar = self.iface.addToolBar(tr('Automatic Backup'))
+        self.toolbar.setObjectName('AutomaticBackupToolbar')
+        self.toolbar.addAction(self.action)
         self.iface.addPluginToMenu(self.menu, self.action)
 
         # the backups run as soon as the plugin is loaded, without opening the dialog
@@ -88,9 +92,13 @@ class AutomaticBackup:
             self.dialog = None
         if self.action is not None:
             self.iface.removePluginMenu(self.menu, self.action)
-            self.iface.removeToolBarIcon(self.action)
+            if self.toolbar is not None:
+                self.toolbar.removeAction(self.action)
             self.action.deleteLater()
             self.action = None
+        if self.toolbar is not None:
+            self.toolbar.deleteLater()
+            self.toolbar = None
         if self.translator is not None:
             QCoreApplication.removeTranslator(self.translator)
             self.translator = None

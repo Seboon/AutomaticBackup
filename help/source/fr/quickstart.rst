@@ -5,7 +5,7 @@ Ce tutoriel met en place la sauvegarde automatique d'un projet en une minute.
 
 #. Ouvrez votre projet QGIS. S'il est nouveau, **enregistrez-le d'abord**
    (:kbd:`Ctrl+S`) : les réglages sont propres à chaque projet enregistré.
-#. Cliquez sur le bouton **Sauvegarde automatique** de la barre d'outils.
+#. Cliquez sur le bouton **Sauvegarde automatique** de sa barre d'outils.
 #. Cochez :guilabel:`Activer la sauvegarde automatique pour ce projet` et
    choisissez l'intervalle, par exemple 10 min.
 #. Pour garder un historique, cochez

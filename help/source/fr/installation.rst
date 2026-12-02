@@ -22,7 +22,8 @@ Depuis un fichier ZIP
 #. Choisissez l'onglet :guilabel:`Installer depuis un ZIP`.
 #. Sélectionnez le fichier ZIP du plugin puis cliquez sur :guilabel:`Installer l'extension`.
 
-Le bouton |icon| apparaît dans la barre d'outils des extensions, et l'entrée
+Le bouton |icon| apparaît dans sa propre barre d'outils **Sauvegarde automatique**, que
+vous pouvez déplacer ou masquer (:menuselection:`Vue --> Barres d'outils`), et l'entrée
 :menuselection:`Extensions --> Sauvegarde automatique` dans le menu.
 
 .. |icon| image:: ../_static/img/plugin_icon.svg

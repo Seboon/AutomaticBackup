@@ -5,7 +5,7 @@ This tutorial sets up the automatic backup of a project in a minute.
 
 #. Open your QGIS project. If it is new, **save it first** (:kbd:`Ctrl+S`): the
    settings belong to each saved project.
-#. Click the **Automatic Backup** button in the toolbar.
+#. Click the **Automatic Backup** button in its toolbar.
 #. Check :guilabel:`Enable automatic backup for this project` and choose the
    interval, for example 10 min.
 #. To keep a history, check :guilabel:`Keep dated copies in a folder`, choose the

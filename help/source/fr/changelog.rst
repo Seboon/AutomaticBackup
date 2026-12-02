@@ -16,6 +16,7 @@ Historique des versions
 * :guilabel:`Annuler` ne laisse plus de réglages non validés en service.
 * Fenêtre refaite, qui affiche le nom du fichier de sauvegarde.
 * Interface et documentation en français et en anglais, selon la langue de QGIS.
+* Barre d'outils propre au plugin.
 * Nouvelle icône SVG, grisée quand la sauvegarde est désactivée pour le projet ;
   l'info-bulle donne l'intervalle.
 * Dernière copie à la fermeture du projet (option, cochée par défaut).

@@ -16,6 +16,7 @@ Changelog
 * :guilabel:`Cancel` no longer leaves unconfirmed settings in use.
 * Dialog rebuilt, showing the name of the backup file.
 * French and English interface and documentation, following the QGIS language.
+* The plugin has its own toolbar.
 * New SVG icon, greyed out when backup is off for the project; the tooltip gives
   the interval.
 * Last copy when the project is closed (option, checked by default).

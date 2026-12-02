@@ -22,7 +22,7 @@ about=Automatic Backup saves a copy of the current QGIS project file at a regula
     - no new backup when the project has not been modified
     - optional saving of the layers in edit mode before each backup
     - last copy when the project is closed, "Back up now" button
-    - toolbar icon showing whether the current project is backed up
+    - own toolbar, with an icon showing whether the current project is backed up
     - the project stays marked as modified: QGIS still asks you to save it when closing
     - messages in the QGIS message bar and in the log panel
     - French and English interface and user guide (included, opens from the Help button)
@@ -47,6 +47,7 @@ changelog=
         - Cancel no longer leaves unsaved settings in use
         - Dialog rebuilt with layouts, shows the name of the backup file
         - French and English interface and user guide (Help button)
+        - Own toolbar
         - New SVG icon, greyed out when backup is off for the project
         - Last copy when the project is closed (option), "Back up now" button
     1.1 - Qt6 / QGIS 4 conversion (thanks to lapineige)
