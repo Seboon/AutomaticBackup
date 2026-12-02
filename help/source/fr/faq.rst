@@ -40,6 +40,12 @@ QGIS ne me demande plus d'enregistrer en quittant
 C'était le cas avant la version 1.2 : une sauvegarde automatique faisait croire à QGIS
 que le projet était enregistré. Depuis la 1.2, le projet reste marqué comme modifié.
 
+Une copie est apparue alors que je n'ai rien enregistré
+-------------------------------------------------------
+
+C'est la copie faite à la fermeture du projet (voir :doc:`behaviour`). Décochez
+:guilabel:`Sauvegarder aussi à la fermeture du projet` si vous n'en voulez pas.
+
 Le plugin est en anglais
 ------------------------
 

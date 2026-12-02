@@ -19,6 +19,7 @@ The plugin lets you:
 * keep a single backup file or a history of dated copies;
 * limit the number of copies and delete the oldest ones;
 * save the layers in edit mode at the same time;
+* write a last copy when the project is closed, or a copy on demand;
 * resume the backups as soon as a configured project is opened.
 
 .. attention::

@@ -8,7 +8,7 @@ La fenêtre s'ouvre avec le bouton de la barre d'outils ou par
 
 .. image:: ../_static/img/dialog_fr.png
    :alt: Fenêtre de Sauvegarde automatique
-   :width: 470px
+   :width: 560px
 
 Activer la sauvegarde automatique pour ce projet
    Lance les sauvegardes du projet. Décochez la case puis :guilabel:`OK` pour les arrêter.
@@ -21,6 +21,13 @@ Intervalle
 Enregistrer les couches en édition avant chaque sauvegarde
    Enregistre aussi les modifications des couches vecteur en cours d'édition.
    Lisez :doc:`layer_editing` avant de l'activer.
+
+Sauvegarder aussi à la fermeture du projet
+   Quand le projet est fermé (nouveau projet, ouverture d'un autre projet, fermeture de
+   QGIS) et qu'il a été modifié depuis la dernière sauvegarde, une dernière copie est
+   écrite. Même si vous répondez « Ne pas enregistrer », cette dernière version reste
+   ainsi récupérable. Les couches en édition ne sont **pas** enregistrées à ce moment-là.
+   Cochée par défaut.
 
 Conserver des copies datées dans un dossier
    Sans cette option, un seul fichier ``<projet>_backup`` est remplacé à côté du
@@ -35,8 +42,27 @@ Conserver des copies datées dans un dossier
 Ligne d'information
    Sous les options, la fenêtre indique le nom du fichier qui sera écrit.
 
+:guilabel:`Sauvegarder maintenant`
+   Enregistre les réglages et écrit tout de suite une copie du projet, même s'il n'a pas
+   été modifié et même si la sauvegarde automatique n'est pas activée : pratique avant une
+   opération risquée.
+
 :guilabel:`Aide`
    Ouvre cette documentation, dans la langue de QGIS.
+
+Bouton de la barre d'outils
+---------------------------
+
+L'icône indique l'état du projet en cours :
+
+* |on| en couleur : la sauvegarde automatique est active ; l'info-bulle donne l'intervalle ;
+* |off| en gris : elle est désactivée pour ce projet (ou le projet n'est pas enregistré).
+
+.. |on| image:: ../_static/img/plugin_icon.svg
+   :width: 20px
+
+.. |off| image:: ../_static/img/plugin_icon_off.svg
+   :width: 20px
 
 Projet non enregistré
 ---------------------
@@ -46,4 +72,4 @@ les réglages sont désactivés. Enregistrez le projet puis rouvrez la fenêtre.
 
 .. image:: ../_static/img/dialog_unsaved_fr.png
    :alt: Fenêtre pour un projet non enregistré
-   :width: 470px
+   :width: 560px

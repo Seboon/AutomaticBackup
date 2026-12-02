@@ -26,6 +26,23 @@ Pour écrire une copie, QGIS doit enregistrer le projet sous un autre nom. Le pl
 remet aussitôt le nom d'origine et l'état **modifié** du projet : l'astérisque reste
 dans la barre de titre et QGIS vous demande toujours d'enregistrer en fermant.
 
+Fermeture du projet
+-------------------
+
+Avec l'option :guilabel:`Sauvegarder aussi à la fermeture du projet`, le plugin écrit
+une dernière copie juste avant que QGIS ferme le projet : nouveau projet, ouverture d'un
+autre projet ou fermeture de QGIS. Cela se passe **après** la question « Enregistrer les
+modifications ? » : si vous avez répondu « Ne pas enregistrer » par erreur, la dernière
+version est dans la sauvegarde.
+
+Rien n'est écrit si le projet n'a pas changé depuis la dernière copie. Les couches en
+édition ne sont jamais enregistrées à ce moment-là.
+
+.. note::
+
+   En mode fichier unique, cette dernière copie remplace ``<projet>_backup``. Si vous
+   voulez garder aussi les versions précédentes, utilisez les copies datées.
+
 Messages
 --------
 

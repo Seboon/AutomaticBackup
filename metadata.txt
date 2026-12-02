@@ -21,6 +21,8 @@ about=Automatic Backup saves a copy of the current QGIS project file at a regula
     - maximum number of copies and optional age limit for the dated copies
     - no new backup when the project has not been modified
     - optional saving of the layers in edit mode before each backup
+    - last copy when the project is closed, "Back up now" button
+    - toolbar icon showing whether the current project is backed up
     - the project stays marked as modified: QGIS still asks you to save it when closing
     - messages in the QGIS message bar and in the log panel
     - French and English interface and user guide (included, opens from the Help button)
@@ -39,13 +41,14 @@ changelog=
         - Settings stored separately for each project; "Save As" keeps them
         - Backups start when a configured project is opened, without opening the dialog
         - The project stays marked as modified after a backup (QGIS asks to save it when closing)
-        - Dated copies: age limit, readable dates in the file names, no copy if nothing changed
+        - Dated copies: age limit, date and time to the minute in the file names, no copy if nothing changed
         - Layers in edit mode: all the modified layers of the project are saved and stay in edit mode
         - Projects stored in a database or a GeoPackage are reported instead of failing
         - Cancel no longer leaves unsaved settings in use
         - Dialog rebuilt with layouts, shows the name of the backup file
         - French and English interface and user guide (Help button)
-        - New SVG icon
+        - New SVG icon, greyed out when backup is off for the project
+        - Last copy when the project is closed (option), "Back up now" button
     1.1 - Qt6 / QGIS 4 conversion (thanks to lapineige)
     1.0 - Save backup settings when reopening QGIS
 # Tags are comma separated with spaces allowed

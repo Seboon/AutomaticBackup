@@ -18,8 +18,8 @@ import os
 import tempfile
 from datetime import datetime, timedelta
 
-TIMESTAMP_FORMAT = '%Y-%m-%d_%H-%M-%S'
-TIMESTAMP_PATTERN = 'YYYY-MM-DD_hh-mm-ss'   # the same, as shown to the user
+TIMESTAMP_FORMAT = '%Y-%m-%d_%H-%M'
+TIMESTAMP_PATTERN = 'YYYY-MM-DD_hh-mm'   # the same, as shown to the user
 
 
 def single_backup_path(project_path):

@@ -25,12 +25,13 @@ DEFAULTS = {
     'enabled': False,
     'AlternateSave': False,
     'SaveLayersInEditMode': False,
+    'SaveOnClose': True,
     'Interval': 5,
     'NumberOfRecords': 5,
     'RecordPath': '',
     'RetentionDays': 0,
 }
-BOOLEANS = ('enabled', 'AlternateSave', 'SaveLayersInEditMode')
+BOOLEANS = ('enabled', 'AlternateSave', 'SaveLayersInEditMode', 'SaveOnClose')
 INTEGERS = {'Interval': (1, 60), 'NumberOfRecords': (1, 60), 'RetentionDays': (0, 3650)}
 
 

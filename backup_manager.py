@@ -19,12 +19,13 @@ name, so backups start as soon as a configured project is opened.
 
 import os
 
-from qgis.PyQt.QtCore import QCoreApplication, QObject, QTimer
+from qgis.PyQt.QtCore import QCoreApplication, QObject, QTimer, pyqtSignal
 from qgis.core import Qgis, QgsMessageLog, QgsProject, QgsSettings, QgsVectorLayer
 
 from . import settings
 from .backup_utils import (backup_files, dated_backup_path, dated_backup_prefix,
                            prune_backups, single_backup_path, write_project_backup)
+
 
 def tr(message):
     return QCoreApplication.translate('AutomaticBackup', message)
@@ -37,6 +38,9 @@ def _level(name):
 
 
 class BackupManager(QObject):
+
+    # (backups enabled for the current project, interval in minutes)
+    stateChanged = pyqtSignal(bool, int)
 
     def __init__(self, iface, parent=None):
         super().__init__(parent)
@@ -56,11 +60,16 @@ class BackupManager(QObject):
         project = QgsProject.instance()
         for name, slot in (('cleared', self._on_cleared), ('readProject', self._on_read),
                            ('fileNameChanged', self._on_file_name_changed),
-                           ('dirtySet', self._on_dirty)):
+                           ('dirtySet', self._on_dirty),
+                           ('aboutToBeCleared', self.backup_on_close)):
             signal = getattr(project, name, None)
             if signal is not None:
                 signal.connect(slot)
                 self._signals.append((signal, slot))
+        app = QCoreApplication.instance()
+        if app is not None:
+            app.aboutToQuit.connect(self.backup_on_close)
+            self._signals.append((app.aboutToQuit, self.backup_on_close))
         self._tracks_changes = hasattr(project, 'dirtySet')
         self.reload()
 
@@ -107,10 +116,12 @@ class BackupManager(QObject):
         if path != self.project_path:
             self._changed = QgsProject.instance().isDirty()
         self.project_path, self.config = path, config
-        if not (path and config['enabled']):
+        active = bool(path and config['enabled'])
+        if not active:
             self.timer.stop()
         elif changed or not self.timer.isActive():
             self.timer.start(int(config['Interval']) * 60000)
+        self.stateChanged.emit(active, int(config['Interval']))
 
     # -- backup ----------------------------------------------------------
     def run(self):
@@ -134,6 +145,46 @@ class BackupManager(QObject):
                     return
             self.backup(project)
         except Exception as error:  # noqa: BLE001 - reported to the user, never raised in QGIS
+            self.warn(tr('Automatic backup failed: ') + str(error))
+
+    def backup_now(self, config):
+        """Backup requested from the dialog: a copy is written even without changes."""
+        project = QgsProject.instance()
+        if not project.fileName() or self._writing or self._is_stored_in_database(project):
+            return False
+        saved_config, self.config = self.config, dict(config)
+        self.project_path = project.fileName()
+        try:
+            if config['SaveLayersInEditMode']:
+                problems = self.commit_edited_layers()
+                if problems:
+                    self.warn(tr('Could not save the layers in edit mode, '
+                                 'the project backup was skipped: ') + '; '.join(problems))
+                    return False
+            self.backup(project, force=True)
+            return True
+        except Exception as error:  # noqa: BLE001 - reported to the user
+            self.warn(tr('Automatic backup failed: ') + str(error))
+            return False
+        finally:
+            self.config = saved_config
+
+    def backup_on_close(self, *args):
+        """Last backup when the project is closed (new project, other project, quitting QGIS).
+
+        The layers are never saved here: the user may just have chosen not to save them.
+        """
+        if self._writing or not self.project_path:
+            return
+        project = QgsProject.instance()
+        if (project.fileName() != self.project_path or not self.config['enabled']
+                or not self.config['SaveOnClose'] or not self._needs_backup(project)):
+            return
+        if self._is_stored_in_database(project):
+            return
+        try:
+            self.backup(project)
+        except Exception as error:  # noqa: BLE001 - never raised while QGIS closes a project
             self.warn(tr('Automatic backup failed: ') + str(error))
 
     def _is_stored_in_database(self, project):
@@ -169,13 +220,14 @@ class BackupManager(QObject):
     def _needs_backup(self, project):
         return project.isDirty() and self._changed
 
-    def backup(self, project):
+    def backup(self, project, force=False):
         path = self.project_path
         config = self.config
         if not config['AlternateSave']:
-            if self._needs_backup(project):
+            if force or self._needs_backup(project):
                 target = single_backup_path(path)
-                if self._write(project, path, target, compare_path=target) == 'created':
+                compare = None if force else target
+                if self._write(project, path, target, compare_path=compare) == 'created':
                     self.success(target)
             return
 
@@ -185,8 +237,8 @@ class BackupManager(QObject):
             return
         suffix = os.path.splitext(path)[1] or '.qgs'
         existing = backup_files(directory, dated_backup_prefix(path), suffix)
-        if self._needs_backup(project):
-            latest = max(existing, key=os.path.getmtime) if existing else None
+        if force or self._needs_backup(project):
+            latest = max(existing, key=os.path.getmtime) if existing and not force else None
             target = dated_backup_path(path, directory)
             if self._write(project, path, target, compare_path=latest) == 'created':
                 existing.append(target)
@@ -207,12 +259,16 @@ class BackupManager(QObject):
 
     # -- messages ----------------------------------------------------------
     def success(self, path):
-        message = tr('Project saved to: ') + path
-        QgsMessageLog.logMessage(message, tr('Automatic Backup'), _level('Info'))
-        self.iface.messageBar().pushMessage(tr('Automatic Backup'), message,
-                                            _level('Success'), 4)
+        self._message(tr('Project saved to: ') + path, 'Success', 4)
 
     def warn(self, message):
-        QgsMessageLog.logMessage(message, tr('Automatic Backup'), _level('Warning'))
-        self.iface.messageBar().pushMessage(tr('Automatic Backup'), message,
-                                            _level('Warning'), 10)
+        self._message(message, 'Warning', 10)
+
+    def _message(self, message, level, duration):
+        try:
+            QgsMessageLog.logMessage(message, tr('Automatic Backup'),
+                                     _level('Info' if level == 'Success' else level))
+            self.iface.messageBar().pushMessage(tr('Automatic Backup'), message,
+                                                _level(level), duration)
+        except RuntimeError:
+            pass    # QGIS is closing: the message bar may already be gone

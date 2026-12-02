@@ -48,6 +48,15 @@ jobs:
 
       - run: python make_release.py
 
+      # Same blocking checks as plugins.qgis.org (Bandit, detect-secrets) on the zip content
+      - name: Security scan of the package
+        run: |
+          pip install bandit detect-secrets
+          mkdir -p /tmp/scan && unzip -q "dist/${PACKAGE}_${{ steps.version.outputs.version }}.zip" -d /tmp/scan
+          bandit -r "/tmp/scan/${PACKAGE}" -q
+          detect-secrets scan --all-files "/tmp/scan/${PACKAGE}" > /tmp/secrets.json
+          python -c "import json,sys; r=json.load(open('/tmp/secrets.json'))['results']; print(r or 'no secret'); sys.exit(1 if r else 0)"
+
       - name: Attach the zip to the GitHub release
         if: github.event_name == 'release'
         env:

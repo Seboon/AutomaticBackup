@@ -67,6 +67,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="saveOnCloseBox">
+     <property name="toolTip">
+      <string>When the project is closed (another project opened, QGIS closed) with changes since the last backup, a last copy is written. The layers are not saved.</string>
+     </property>
+     <property name="text">
+      <string>Also back up when the project is closed</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="enableAlternateBox">
      <property name="title">
       <string>Keep dated copies in a folder</string>
@@ -206,11 +216,28 @@
     </spacer>
    </item>
    <item>
-    <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Help|QDialogButtonBox::Ok</set>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <widget class="QPushButton" name="saveNowButton">
+       <property name="toolTip">
+        <string>Saves these settings and writes a backup of the project right away.</string>
+       </property>
+       <property name="text">
+        <string>Back up now</string>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="buttonBox">
+       <property name="standardButtons">
+        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Help|QDialogButtonBox::Ok</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>
@@ -218,11 +245,13 @@
   <tabstop>enableAutoSave</tabstop>
   <tabstop>intervalSpinBox</tabstop>
   <tabstop>enableSaveLayers</tabstop>
+  <tabstop>saveOnCloseBox</tabstop>
   <tabstop>enableAlternateBox</tabstop>
   <tabstop>folderLineEdit</tabstop>
   <tabstop>browseButton</tabstop>
   <tabstop>recordSpinBox</tabstop>
   <tabstop>retentionSpinBox</tabstop>
+  <tabstop>saveNowButton</tabstop>
  </tabstops>
  <resources/>
  <connections>

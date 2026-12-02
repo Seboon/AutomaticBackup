@@ -39,6 +39,12 @@ QGIS no longer asks me to save when quitting
 That was the case before version 1.2: an automatic backup made QGIS believe the
 project was saved. Since 1.2, the project stays marked as modified.
 
+A copy appeared although I saved nothing
+----------------------------------------
+
+It is the copy made when the project was closed (see :doc:`behaviour`). Uncheck
+:guilabel:`Also back up when the project is closed` if you do not want it.
+
 The plugin is in French (or English)
 ------------------------------------
 

@@ -52,17 +52,31 @@ class AutomaticBackup:
         from .backup_manager import BackupManager
 
         self.menu = tr('&Automatic Backup')
-        self.action = QAction(QIcon(os.path.join(self.plugin_dir, 'icons', 'icon.svg')),
-                              tr('Automatic Backup'), self.iface.mainWindow())
+        self.icons = {state: QIcon(os.path.join(self.plugin_dir, 'icons', name))
+                      for state, name in ((True, 'icon.svg'), (False, 'icon_off.svg'))}
+        self.action = QAction(self.icons[True], tr('Automatic Backup'), self.iface.mainWindow())
         self.action.setObjectName('AutomaticBackupAction')
-        self.action.setStatusTip(tr('Automatic backup settings of the current project'))
         self.action.triggered.connect(self.run)
         self.iface.addToolBarIcon(self.action)
         self.iface.addPluginToMenu(self.menu, self.action)
 
         # the backups run as soon as the plugin is loaded, without opening the dialog
         self.manager = BackupManager(self.iface)
+        self.manager.stateChanged.connect(self.show_state)
+        self.manager.reload(force=True)
         self.dialog = AutomaticBackupDialog(self.manager, self.iface.mainWindow())
+
+    def show_state(self, active, interval):
+        """Coloured icon when the current project is backed up, grey otherwise."""
+        if self.action is None:
+            return
+        self.action.setIcon(self.icons[active])
+        if active:
+            text = tr('Automatic Backup: every {} min').format(interval)
+        else:
+            text = tr('Automatic Backup: off for this project')
+        self.action.setToolTip(text)
+        self.action.setStatusTip(text)
 
     def unload(self):
         if self.manager is not None:

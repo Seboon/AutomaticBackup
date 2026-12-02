@@ -20,6 +20,7 @@ Le plugin permet de :
 * garder un seul fichier de secours ou un historique de copies datées ;
 * limiter le nombre de copies et supprimer les plus anciennes ;
 * enregistrer en même temps les couches en cours d'édition ;
+* faire une dernière copie à la fermeture du projet, ou une copie à la demande ;
 * reprendre les sauvegardes dès l'ouverture d'un projet configuré.
 
 .. attention::

@@ -70,10 +70,10 @@ class BackupUtilsTests(unittest.TestCase):
         self.assertEqual(dated_backup_prefix('/d/Site_A.qgs'), 'Site_A_backup_')
         now = datetime(2026, 12, 2, 10, 40, 0)
         first = dated_backup_path('/d/Site_A.qgz', self.directory, now)
-        self.assertEqual(os.path.basename(first), 'Site_A_backup_2026-12-02_10-40-00.qgz')
+        self.assertEqual(os.path.basename(first), 'Site_A_backup_2026-12-02_10-40.qgz')
         open(first, 'w').close()
         second = dated_backup_path('/d/Site_A.qgz', self.directory, now)
-        self.assertEqual(os.path.basename(second), 'Site_A_backup_2026-12-02_10-40-00_1.qgz')
+        self.assertEqual(os.path.basename(second), 'Site_A_backup_2026-12-02_10-40_1.qgz')
 
     def test_backup_matching_uses_project_prefix_and_extension(self):
         expected = self.make_file('Map_backup_20260101.qgz')

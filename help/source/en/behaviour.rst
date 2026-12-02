@@ -26,6 +26,22 @@ To write a copy, QGIS has to save the project under another name. The plugin
 immediately restores the original name and the **modified** state of the project: the
 asterisk stays in the title bar and QGIS still asks you to save when closing.
 
+Closing the project
+-------------------
+
+With the :guilabel:`Also back up when the project is closed` option, the plugin writes a
+last copy just before QGIS closes the project: new project, another project opened or
+QGIS closed. This happens **after** the "Save changes?" question: if you answered
+"Discard" by mistake, the last version is in the backup.
+
+Nothing is written if the project has not changed since the last copy. The layers in
+edit mode are never saved at that moment.
+
+.. note::
+
+   In single file mode, this last copy replaces ``<project>_backup``. To also keep the
+   previous versions, use the dated copies.
+
 Messages
 --------
 

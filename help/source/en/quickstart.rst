@@ -14,12 +14,12 @@ This tutorial sets up the automatic backup of a project in a minute.
 
 .. image:: ../_static/img/dialog_en.png
    :alt: Automatic Backup dialog
-   :width: 470px
+   :width: 560px
 
 Every 10 minutes, if the project has been modified, a copy is written and the QGIS
 message bar says so:
 
-   *Project saved to: E:/Backups/QGIS/Site_A_backup_2026-12-02_10-40-00.qgz*
+   *Project saved to: E:/Backups/QGIS/Site_A_backup_2026-12-02_10-40.qgz*
 
 .. tip::
 

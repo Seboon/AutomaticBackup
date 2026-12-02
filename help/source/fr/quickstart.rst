@@ -15,12 +15,12 @@ Ce tutoriel met en place la sauvegarde automatique d'un projet en une minute.
 
 .. image:: ../_static/img/dialog_fr.png
    :alt: Fenêtre de Sauvegarde automatique
-   :width: 470px
+   :width: 560px
 
 Toutes les 10 minutes, si le projet a été modifié, une copie est écrite et la
 barre de messages de QGIS l'indique :
 
-   *Projet sauvegardé dans : E:/Sauvegardes/QGIS/Site_A_backup_2026-12-02_10-40-00.qgz*
+   *Projet sauvegardé dans : E:/Sauvegardes/QGIS/Site_A_backup_2026-12-02_10-40.qgz*
 
 .. tip::
 

@@ -12,6 +12,8 @@ and backups start as soon as a configured project is opened.
 - maximum number of copies and optional age limit for the dated copies
 - no new backup when the project has not been modified
 - optional saving of the layers in edit mode before each backup (they stay in edit mode)
+- last copy when the project is closed, *Back up now* button
+- toolbar icon showing whether the current project is backed up
 - the project stays marked as modified: QGIS still asks you to save it when closing
 - messages in the QGIS message bar and in the log panel
 - French and English interface and user guide
