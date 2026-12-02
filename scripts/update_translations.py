@@ -16,7 +16,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,12 +49,16 @@ def existing_translations(path):
 def update(lang):
     ts_path = os.path.join(ROOT, "i18n", "AutomaticBackup_%s.ts" % lang)
     known = existing_translations(ts_path)
-    with tempfile.TemporaryDirectory() as tmp:
-        fresh = os.path.join(tmp, "fresh.ts")
+    # written next to the final file so that the <location> paths stay relative ("../x.py")
+    fresh = os.path.join(ROOT, "i18n", "_update_%s.ts" % lang)
+    try:
         subprocess.run([tool("pyside6-lupdate", "lupdate"), *SOURCES, "-no-obsolete",
                         "-source-language", "en", "-target-language", lang, "-ts", fresh],
                        cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         tree = ET.parse(fresh)
+    finally:
+        if os.path.exists(fresh):
+            os.remove(fresh)
     untranslated = []
     for context in tree.getroot().iter("context"):
         name_node = context.find("name")
