@@ -46,9 +46,17 @@ Information line
    been modified and even if automatic backup is not enabled: handy before a risky
    operation.
 
-:guilabel:`Help`
-   Opens this documentation, in the QGIS language. It also opens from the QGIS
-   :menuselection:`Help --> Plugins --> Automatic Backup` menu.
+About page
+----------
+
+The :guilabel:`About` tab, on the left of the dialog, gives the link to this
+documentation (in the QGIS language), the version of the plugin and the contact details
+of the author. The documentation also opens from the QGIS
+:menuselection:`Help --> Plugins --> Automatic Backup` menu.
+
+.. image:: ../_static/img/dialog_about_en.png
+   :alt: About page
+   :width: 560px
 
 Toolbar button
 --------------

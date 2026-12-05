@@ -4,6 +4,8 @@ Changelog
 1.3
 ---
 
+* :guilabel:`About` tab in the dialog (link to the help, version, author), instead of the
+  :guilabel:`Help` button.
 * Plugin help also in the QGIS :menuselection:`Help --> Plugins` menu.
 
 1.2
