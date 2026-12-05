@@ -1,6 +1,13 @@
 Historique des versions
 =======================
 
+1.3
+---
+
+* Onglet :guilabel:`À propos` dans la fenêtre (lien vers l'aide, version, auteur), à la place
+  du bouton :guilabel:`Aide`.
+* Aide du plugin aussi dans le menu :menuselection:`Aide --> Extensions` de QGIS.
+
 1.2
 ---
 

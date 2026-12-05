@@ -30,7 +30,7 @@ From QGIS: *Plugins ‣ Manage and Install Plugins…*, search for **Automatic B
 
 User guide in French and English: <https://seboon.github.io/AutomaticBackup/>
 (sources in `help/source`, Sphinx). It is also included in the plugin package and opens
-from the *Help* button of the dialog.
+from the *About* tab of the dialog and from *Help ‣ Plugins ‣ Automatic Backup*.
 
 ## Development
 

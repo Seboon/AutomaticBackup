@@ -14,13 +14,13 @@
 import os
 
 from qgis.PyQt.QtCore import QCoreApplication, QTranslator
-from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtGui import QDesktopServices, QIcon
 try:
     from qgis.PyQt.QtGui import QAction        # Qt6
 except ImportError:
     from qgis.PyQt.QtWidgets import QAction    # Qt5
 
-from .doc import qgis_language
+from .doc import doc_url, qgis_language
 
 
 def tr(message):
@@ -43,6 +43,7 @@ class AutomaticBackup:
                 QCoreApplication.installTranslator(translator)
                 self.translator = translator
         self.action = None
+        self.help_action = None
         self.toolbar = None
         self.manager = None
         self.dialog = None
@@ -63,6 +64,11 @@ class AutomaticBackup:
         self.toolbar.setObjectName('AutomaticBackupToolbar')
         self.toolbar.addAction(self.action)
         self.iface.addPluginToMenu(self.menu, self.action)
+        # user guide in Help > Plugins, like the plugins of QGIS
+        self.help_action = QAction(self.icons[True], 'Automatic Backup', self.iface.mainWindow())
+        self.help_action.setObjectName('AutomaticBackupHelpAction')
+        self.help_action.triggered.connect(self.show_help)
+        self.iface.pluginHelpMenu().addAction(self.help_action)
 
         # the backups run as soon as the plugin is loaded, without opening the dialog
         self.manager = BackupManager(self.iface)
@@ -90,6 +96,10 @@ class AutomaticBackup:
         if self.dialog is not None:
             self.dialog.deleteLater()
             self.dialog = None
+        if self.help_action is not None:
+            self.iface.pluginHelpMenu().removeAction(self.help_action)
+            self.help_action.deleteLater()
+            self.help_action = None
         if self.action is not None:
             self.iface.removePluginMenu(self.menu, self.action)
             if self.toolbar is not None:
@@ -102,6 +112,11 @@ class AutomaticBackup:
         if self.translator is not None:
             QCoreApplication.removeTranslator(self.translator)
             self.translator = None
+
+    def show_help(self):
+        url = doc_url()
+        if url is not None:
+            QDesktopServices.openUrl(url)
 
     def run(self):
         self.dialog.load()

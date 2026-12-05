@@ -5,217 +5,322 @@
   <property name="windowTitle">
    <string>Automatic Backup</string>
   </property>
-  <layout class="QVBoxLayout" name="mainLayout">
-   <item>
-    <widget class="QLabel" name="unsavedLabel">
-     <property name="text">
-      <string>Save the project first: the backup settings belong to each saved project.</string>
+  <layout class="QGridLayout" name="mainLayout">
+   <item row="0" column="0" rowspan="2">
+    <widget class="QListWidget" name="menu_widget">
+     <property name="styleSheet">
+      <string notr="true">QListWidget{
+	background-color: rgba(69, 69, 69, 220);
+	outline: 0;
+}
+QListWidget::item {
+	color: white;
+	padding: 3px;
+}
+QListWidget::item::selected {
+	color: black;
+	background-color:palette(Window);
+	padding-right: 0px;
+}</string>
      </property>
-     <property name="wordWrap">
-      <bool>true</bool>
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
      </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="enableAutoSave">
-     <property name="text">
-      <string>Enable automatic backup for this project</string>
+     <property name="frameShadow">
+      <enum>QFrame::Plain</enum>
      </property>
-    </widget>
-   </item>
-   <item>
-    <layout class="QFormLayout" name="generalLayout">
-     <property name="fieldGrowthPolicy">
-      <enum>QFormLayout::FieldsStayAtSizeHint</enum>
+     <property name="lineWidth">
+      <number>0</number>
      </property>
-     <item row="0" column="0">
-      <widget class="QLabel" name="intervalLabel">
-       <property name="text">
-        <string>Interval:</string>
-       </property>
-       <property name="buddy">
-        <cstring>intervalSpinBox</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="1">
-      <widget class="QSpinBox" name="intervalSpinBox">
-       <property name="suffix">
-        <string> min</string>
-       </property>
-       <property name="minimum">
-        <number>1</number>
-       </property>
-       <property name="maximum">
-        <number>60</number>
-       </property>
-       <property name="value">
-        <number>5</number>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="enableSaveLayers">
-     <property name="toolTip">
-      <string>Saves the modified vector layers to their data source before each backup; the layers stay in edit mode.</string>
-     </property>
-     <property name="text">
-      <string>Save the layers in edit mode before each backup</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="saveOnCloseBox">
-     <property name="toolTip">
-      <string>When the project is closed (another project opened, QGIS closed) with changes since the last backup, a last copy is written. The layers are not saved.</string>
-     </property>
-     <property name="text">
-      <string>Also back up when the project is closed</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QGroupBox" name="enableAlternateBox">
-     <property name="title">
-      <string>Keep dated copies in a folder</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
-     </property>
-     <property name="checked">
-      <bool>false</bool>
-     </property>
-     <layout class="QFormLayout" name="alternateLayout">
-      <property name="fieldGrowthPolicy">
-       <enum>QFormLayout::ExpandingFieldsGrow</enum>
-      </property>
-      <item row="0" column="0">
-       <widget class="QLabel" name="folderLabel">
-        <property name="text">
-         <string>Folder:</string>
-        </property>
-        <property name="buddy">
-         <cstring>folderLineEdit</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <layout class="QHBoxLayout" name="folderLayout">
-        <item>
-         <widget class="QLineEdit" name="folderLineEdit">
-          <property name="minimumSize">
-           <size>
-            <width>220</width>
-            <height>0</height>
-           </size>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="browseButton">
-          <property name="toolTip">
-           <string>Choose the backup folder</string>
-          </property>
-          <property name="text">
-           <string>…</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="recordLabel">
-        <property name="text">
-         <string>Maximum copies:</string>
-        </property>
-        <property name="buddy">
-         <cstring>recordSpinBox</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QSpinBox" name="recordSpinBox">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="minimum">
-         <number>1</number>
-        </property>
-        <property name="maximum">
-         <number>60</number>
-        </property>
-        <property name="value">
-         <number>5</number>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="retentionLabel">
-        <property name="text">
-         <string>Delete copies older than:</string>
-        </property>
-        <property name="buddy">
-         <cstring>retentionSpinBox</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QSpinBox" name="retentionSpinBox">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="toolTip">
-         <string>0 = copies are never deleted because of their age.</string>
-        </property>
-        <property name="specialValueText">
-         <string>never</string>
-        </property>
-        <property name="suffix">
-         <string> days</string>
-        </property>
-        <property name="maximum">
-         <number>3650</number>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <item>
-    <widget class="QLabel" name="targetLabel">
-     <property name="text">
-      <string notr="true"/>
-     </property>
-     <property name="wordWrap">
-      <bool>true</bool>
-     </property>
-     <property name="textInteractionFlags">
-      <set>Qt::TextSelectableByMouse</set>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
+     <property name="iconSize">
       <size>
-       <width>0</width>
-       <height>0</height>
+       <width>24</width>
+       <height>24</height>
       </size>
      </property>
-    </spacer>
+     <item>
+      <property name="text">
+       <string>Backup</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>About</string>
+      </property>
+     </item>
+    </widget>
    </item>
-   <item>
+   <item row="0" column="1">
+    <widget class="QStackedWidget" name="stackedWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="backup_page">
+      <layout class="QVBoxLayout" name="backupLayout">
+       <item>
+        <widget class="QLabel" name="unsavedLabel">
+         <property name="text">
+          <string>Save the project first: the backup settings belong to each saved project.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="enableAutoSave">
+         <property name="text">
+          <string>Enable automatic backup for this project</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QFormLayout" name="generalLayout">
+         <property name="fieldGrowthPolicy">
+          <enum>QFormLayout::FieldsStayAtSizeHint</enum>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="intervalLabel">
+           <property name="text">
+            <string>Interval:</string>
+           </property>
+           <property name="buddy">
+            <cstring>intervalSpinBox</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="intervalSpinBox">
+           <property name="suffix">
+            <string> min</string>
+           </property>
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>60</number>
+           </property>
+           <property name="value">
+            <number>5</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="enableSaveLayers">
+         <property name="toolTip">
+          <string>Saves the modified vector layers to their data source before each backup; the layers stay in edit mode.</string>
+         </property>
+         <property name="text">
+          <string>Save the layers in edit mode before each backup</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QCheckBox" name="saveOnCloseBox">
+         <property name="toolTip">
+          <string>When the project is closed (another project opened, QGIS closed) with changes since the last backup, a last copy is written. The layers are not saved.</string>
+         </property>
+         <property name="text">
+          <string>Also back up when the project is closed</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="enableAlternateBox">
+         <property name="title">
+          <string>Keep dated copies in a folder</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>false</bool>
+         </property>
+         <layout class="QFormLayout" name="alternateLayout">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::ExpandingFieldsGrow</enum>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="folderLabel">
+            <property name="text">
+             <string>Folder:</string>
+            </property>
+            <property name="buddy">
+             <cstring>folderLineEdit</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <layout class="QHBoxLayout" name="folderLayout">
+            <item>
+             <widget class="QLineEdit" name="folderLineEdit">
+              <property name="minimumSize">
+               <size>
+                <width>220</width>
+                <height>0</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="browseButton">
+              <property name="toolTip">
+               <string>Choose the backup folder</string>
+              </property>
+              <property name="text">
+               <string>…</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="recordLabel">
+            <property name="text">
+             <string>Maximum copies:</string>
+            </property>
+            <property name="buddy">
+             <cstring>recordSpinBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="recordSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="retentionLabel">
+            <property name="text">
+             <string>Delete copies older than:</string>
+            </property>
+            <property name="buddy">
+             <cstring>retentionSpinBox</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="retentionSpinBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="toolTip">
+             <string>0 = copies are never deleted because of their age.</string>
+            </property>
+            <property name="specialValueText">
+             <string>never</string>
+            </property>
+            <property name="suffix">
+             <string> days</string>
+            </property>
+            <property name="maximum">
+             <number>3650</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="targetLabel">
+         <property name="text">
+          <string notr="true" />
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="textInteractionFlags">
+          <set>Qt::TextSelectableByMouse</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="about_page">
+      <layout class="QVBoxLayout" name="aboutLayout">
+       <item>
+        <widget class="QGroupBox" name="HelpGroupBox">
+         <property name="title">
+          <string>Help</string>
+         </property>
+         <layout class="QVBoxLayout" name="helpLayout">
+          <item>
+           <widget class="QLabel" name="HelpLabel">
+            <property name="text">
+             <string notr="true" />
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="HelpWebLink">
+            <property name="text">
+             <string notr="true" />
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="AuthorGroupBox">
+         <property name="title">
+          <string>Author</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="aboutSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item row="1" column="1">
     <layout class="QHBoxLayout" name="buttonLayout">
      <item>
       <widget class="QPushButton" name="saveNowButton">
@@ -233,7 +338,7 @@
      <item>
       <widget class="QDialogButtonBox" name="buttonBox">
        <property name="standardButtons">
-        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Help|QDialogButtonBox::Ok</set>
+        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
        </property>
       </widget>
      </item>
@@ -253,7 +358,7 @@
   <tabstop>retentionSpinBox</tabstop>
   <tabstop>saveNowButton</tabstop>
  </tabstops>
- <resources/>
+ <resources />
  <connections>
   <connection>
    <sender>buttonBox</sender>

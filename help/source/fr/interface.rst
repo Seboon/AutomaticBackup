@@ -47,8 +47,17 @@ Ligne d'information
    été modifié et même si la sauvegarde automatique n'est pas activée : pratique avant une
    opération risquée.
 
-:guilabel:`Aide`
-   Ouvre cette documentation, dans la langue de QGIS.
+Page À propos
+-------------
+
+L'onglet :guilabel:`À propos`, à gauche de la fenêtre, donne le lien vers cette
+documentation (dans la langue de QGIS), la version du plugin et les coordonnées de
+l'auteur. La documentation s'ouvre aussi depuis le menu
+:menuselection:`Aide --> Extensions --> Automatic Backup` de QGIS.
+
+.. image:: ../_static/img/dialog_about_fr.png
+   :alt: Page À propos
+   :width: 560px
 
 Bouton de la barre d'outils
 ---------------------------
