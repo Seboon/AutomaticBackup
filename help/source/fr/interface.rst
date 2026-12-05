@@ -48,7 +48,8 @@ Ligne d'information
    opération risquée.
 
 :guilabel:`Aide`
-   Ouvre cette documentation, dans la langue de QGIS.
+   Ouvre cette documentation, dans la langue de QGIS. Elle s'ouvre aussi depuis le menu
+   :menuselection:`Aide --> Extensions --> Automatic Backup` de QGIS.
 
 Bouton de la barre d'outils
 ---------------------------

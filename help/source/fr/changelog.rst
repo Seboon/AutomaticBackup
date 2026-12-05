@@ -1,6 +1,11 @@
 Historique des versions
 =======================
 
+1.3
+---
+
+* Aide du plugin aussi dans le menu :menuselection:`Aide --> Extensions` de QGIS.
+
 1.2
 ---
 

@@ -1,6 +1,11 @@
 Changelog
 =========
 
+1.3
+---
+
+* Plugin help also in the QGIS :menuselection:`Help --> Plugins` menu.
+
 1.2
 ---
 

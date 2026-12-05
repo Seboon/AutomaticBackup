@@ -29,8 +29,11 @@ def qgis_language():
     """Two-letter code of the QGIS interface language (e.g. "fr")."""
     locale = ""
     try:
-        locale = QgsApplication.locale() or ""
-    except (AttributeError, RuntimeError):
+        # language of the QGIS interface (also set by the --lang command line option)
+        app = QgsApplication.instance()
+        translation = app.translation() if app is not None and hasattr(app, "translation") else ""
+        locale = translation or QgsApplication.locale() or ""
+    except (AttributeError, RuntimeError, TypeError):
         locale = ""
     if len(locale) < 2 or locale.upper() == "C":
         settings = QgsSettings()

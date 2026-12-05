@@ -47,7 +47,8 @@ Information line
    operation.
 
 :guilabel:`Help`
-   Opens this documentation, in the QGIS language.
+   Opens this documentation, in the QGIS language. It also opens from the QGIS
+   :menuselection:`Help --> Plugins --> Automatic Backup` menu.
 
 Toolbar button
 --------------
